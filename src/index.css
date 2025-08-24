@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@import "preline/variants.css";
+@source "../node_modules/preline/dist/*.js";
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+button {
+  cursor: pointer;
+}
+.splide__arrows {
+  position: absolute;
+  top: 0rem; /* فوق السلايدر */
+  right: 1rem; /* حطهم على اليمين */
+  display: flex;
+  gap: 5rem;
+}
+
+.splide__arrow {
+  @apply bg-white shadow-md w-10 h-10 rounded-md flex items-center justify-center text-black;
+}
+
+/* دول بيسيبوا Splide يحدد الاتجاه الصحيح */
+.splide__arrow--prev {
+  left: -60px !important; /* شاشات كبيرة */
+}
+
+/* تابلت */
+@media (max-width: 1024px) {
+  .splide__arrow--prev {
+    left: -40px !important;
+  }
+}
+
+/* موبايل */
+@media (max-width: 640px) {
+  .splide__arrow--prev {
+    left: -20px !important;
+  }
+}
+
+.splide__arrow--next {
+  right: auto !important;
+}
